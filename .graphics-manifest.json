@@ -1,0 +1,75 @@
+{
+  "placeholders": {
+    "g-bc406a": {
+      "brief": "Insert an interactive graphic illustrating how to calculate nash equilibriums for a standard tabular prisoner's dilemma game",
+      "draft_file": "substacks/forgiveness/forgiveness.md",
+      "live_path": "g-bc406a/index.html",
+      "screenshot": "screenshots/g-bc406a.png",
+      "gif": "screenshots/g-bc406a.gif",
+      "replacement": "![Animated payoff matrix for the prisoner's dilemma — best responses converge on mutual defection as the Nash equilibrium](https://jerryng.dev/assets/substacks/forgiveness/screenshots/g-bc406a.gif)\n\n[Explore interactively →](https://jerryng.dev/assets/substacks/forgiveness/g-bc406a/)",
+      "status": "done",
+      "type": "agent",
+      "generated_at": "2026-08-08T20:09:58.817Z"
+    },
+    "g-9e7f79": {
+      "brief": "Insert a graphic of bobby axelrod from billions. Cite the source.",
+      "draft_file": "substacks/forgiveness/forgiveness.md",
+      "replacement": "![Bobby Axelrod (Damian Lewis) in Billions key art](https://jerryng.dev/assets/substacks/forgiveness/images/g-9e7f79.jpg)\n\nImage © Showtime. Key art via [Wikipedia](https://en.wikipedia.org/wiki/File:Billions-KeyArt.jpg) (fair use).",
+      "status": "done",
+      "type": "static",
+      "generated_at": "2026-08-08T20:09:59.195Z"
+    },
+    "g-d79db1": {
+      "brief": "Insert a graphic of tit for tat in comparison with a few other strategies from the iterative version of prisoner's dilemma tournament. It should highlight the forgiving nature of the strategy as well as the retaliatory and niceness and clearness of the strategy.",
+      "draft_file": "substacks/forgiveness/forgiveness.md",
+      "live_path": "g-d79db1/index.html",
+      "screenshot": "screenshots/g-d79db1.png",
+      "gif": "screenshots/g-d79db1.gif",
+      "replacement": "![Animated bar chart of Axelrod tournament scores — Tit for Tat wins with badges for nice, retaliatory, clear, and forgiving](https://jerryng.dev/assets/substacks/forgiveness/screenshots/g-d79db1.gif)\n\n[Explore interactively →](https://jerryng.dev/assets/substacks/forgiveness/g-d79db1/)",
+      "status": "done",
+      "type": "agent",
+      "generated_at": "2026-08-08T20:10:36.898Z"
+    },
+    "g-623d1c": {
+      "brief": "Insert an interactive graphic showing what happens when tit for tat goes against an algorithm that only defects in the iterative prisoner's dilemma game",
+      "draft_file": "substacks/forgiveness/forgiveness.md",
+      "live_path": "g-623d1c/index.html",
+      "screenshot": "screenshots/g-623d1c.png",
+      "gif": "screenshots/g-623d1c.gif",
+      "replacement": "![Animated line chart — Tit for Tat never catches up after Always Defect betrays on round one](https://jerryng.dev/assets/substacks/forgiveness/screenshots/g-623d1c.gif)\n\n[Explore interactively →](https://jerryng.dev/assets/substacks/forgiveness/g-623d1c/)",
+      "status": "done",
+      "type": "agent",
+      "generated_at": "2026-08-08T20:11:06.462Z"
+    },
+    "g-ddc43b": {
+      "brief": "Insert the movie poster for the Social Network and assign credits. Ideally link to a wikipedia image.",
+      "draft_file": "substacks/forgiveness/forgiveness.md",
+      "replacement": "![The Social Network film poster](https://jerryng.dev/assets/substacks/forgiveness/images/g-ddc43b.png)\n\nPoster © Columbia Pictures. Image via [Wikipedia](https://en.wikipedia.org/wiki/File:The_Social_Network_film_poster.png) (fair use).",
+      "status": "done",
+      "type": "static",
+      "generated_at": "2026-08-08T20:11:06.968Z"
+    },
+    "g-294c87": {
+      "brief": "Insert an interactive graphic that is kurzegesagt like with groups of friends that are connected via social media and how that group of people can be illustrated as a directional graph in a side by side animation",
+      "draft_file": "substacks/forgiveness/forgiveness.md",
+      "live_path": "g-294c87/index.html",
+      "screenshot": "screenshots/g-294c87.png",
+      "gif": "screenshots/g-294c87.gif",
+      "replacement": "![Side-by-side animation — a flat friend group becomes a directed social network graph](https://jerryng.dev/assets/substacks/forgiveness/screenshots/g-294c87.gif)\n\n[Explore interactively →](https://jerryng.dev/assets/substacks/forgiveness/g-294c87/)",
+      "status": "done",
+      "type": "agent",
+      "generated_at": "2026-08-08T20:11:38.135Z"
+    },
+    "g-ae41cf": {
+      "brief": "Insert a graphic illustrating the reasons for the friendship paradox where your friend is statistically likely to have more friends than you by nature of network effects.",
+      "draft_file": "substacks/forgiveness/forgiveness.md",
+      "live_path": "g-ae41cf/index.html",
+      "screenshot": "screenshots/g-ae41cf.png",
+      "gif": "screenshots/g-ae41cf.gif",
+      "replacement": "![Network illustration of the friendship paradox — your friends' average degree exceeds yours](https://jerryng.dev/assets/substacks/forgiveness/screenshots/g-ae41cf.gif)\n\n[Explore interactively →](https://jerryng.dev/assets/substacks/forgiveness/g-ae41cf/)",
+      "status": "done",
+      "type": "agent",
+      "generated_at": "2026-08-08T20:12:05.103Z"
+    }
+  }
+}
