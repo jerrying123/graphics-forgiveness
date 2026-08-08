@@ -1,6 +1,6 @@
 {
-  "alt": "Animated bar chart of Axelrod tournament scores — Tit for Tat wins with badges for nice, retaliatory, clear, and forgiving",
+  "alt": "Interactive prisoner's dilemma simulator — pick a strategy, set rounds, and watch cooperate/defect play out round by round",
   "title": "Tit for Tat vs other strategies",
   "animated": true,
-  "gifDuration": 10000
+  "gifDuration": 9000
 }

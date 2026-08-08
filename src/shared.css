@@ -125,6 +125,22 @@ body {
   width: 100%;
 }
 
+.fp-chart-stage {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px rgba(17, 17, 17, 0.06);
+}
+
+.fp-chart-stage .chart {
+  border-radius: 12px;
+  display: block;
+  vertical-align: top;
+  width: 100%;
+}
+
 .graph-wrap svg {
   cursor: grab;
   display: block;
@@ -1008,5 +1024,202 @@ body {
   display: block;
   margin: 0.35rem 0 0.15rem;
   width: 100%;
+}
+
+.tft-sim {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 200px 1fr;
+}
+
+.tft-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tft-field {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+  gap: 0.25rem;
+}
+
+.tft-field span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tft-field select {
+  appearance: none;
+  background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23555' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.55rem center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.82rem;
+  padding: 0.45rem 1.75rem 0.45rem 0.55rem;
+}
+
+.tft-field input[type='range'] {
+  accent-color: var(--accent);
+  font-family: var(--font);
+  width: 100%;
+}
+
+.tft-field-rounds strong {
+  color: var(--text);
+  margin-left: 0.25rem;
+}
+
+.tft-strategy-blurbs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.tft-strategy-blurb {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.tft-strategy-blurb--you .tft-traits {
+  color: #16a34a;
+}
+
+.tft-strategy-blurb--opp .tft-traits {
+  color: #c41e3a;
+}
+
+.tft-traits {
+  display: block;
+  color: #c41e3a;
+  font-size: 0.72rem;
+  margin-top: 0.35rem;
+}
+
+.tft-traits em {
+  font-style: normal;
+  font-weight: 650;
+}
+
+.tft-stage {
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 318px;
+  padding: 0.75rem;
+}
+
+.tft-scoreboard {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.tft-score {
+  --score-accent: #16a34a;
+  background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  border-top: 3px solid var(--score-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  flex: 1;
+  padding: 0.5rem 0.7rem;
+}
+
+.tft-score-label {
+  color: rgba(255, 255, 255, 0.72);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.tft-score-num {
+  -webkit-text-stroke: 1.25px var(--score-accent);
+  color: #fff;
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 0.1rem;
+  paint-order: stroke fill;
+}
+
+.tft-rounds-head,
+.tft-round-row {
+  display: grid;
+  font-size: 0.72rem;
+  gap: 0.35rem;
+  grid-template-columns: 2.5rem 1fr 1fr 4.5rem;
+}
+
+.tft-rounds-head {
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.tft-rounds {
+  height: 108px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tft-rounds-inner {
+  inset: 0;
+  overflow-y: auto;
+  position: absolute;
+  scrollbar-width: none;
+}
+
+.tft-rounds-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.tft-round-row {
+  align-items: center;
+  border-radius: 4px;
+  padding: 0.15rem 0;
+}
+
+.tft-round-row.is-current {
+  background: rgba(196, 30, 58, 0.06);
+}
+
+.tft-chip {
+  border: 1px solid;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  text-align: center;
+  width: 1.6rem;
+}
+
+.tft-payoff {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#score-chart {
+  display: block;
+  flex-shrink: 0;
+  height: 120px;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.tft-results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
 }
 
