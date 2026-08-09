@@ -40,7 +40,7 @@ function flatPerson(x, y, color, scale = 1, wave = 0) {
   const s = scale;
   const bob = Math.sin(wave) * 2;
   return `<g transform="translate(${x},${y + bob})">
-    <ellipse cx="0" cy="${22 * s}" rx="${14 * s}" ry="${3 * s}" fill="rgba(0,0,0,0.1)"/>
+    <ellipse cx="0" cy="${22 * s}" rx="${14 * s}" ry="${3 * s}" fill="#dce1e8"/>
     <rect x="${-11 * s}" y="${8 * s}" width="${22 * s}" height="${16 * s}" rx="${5 * s}" fill="${color}"/>
     <circle cx="0" cy="0" r="${9 * s}" fill="#fde8d5"/>
     <circle cx="${-3 * s}" cy="${-1 * s}" r="${1.6 * s}" fill="#1a1a1a"/>
@@ -73,8 +73,8 @@ function leftPanel(t) {
     .join('');
 
   return `<g>
-    <rect width="${PANEL_W}" height="${H}" rx="10" fill="url(#left-sky)"/>
-    <ellipse cx="${PANEL_W / 2}" cy="${H - 28}" rx="120" ry="18" fill="rgba(22,163,74,0.12)"/>
+    <rect width="${PANEL_W}" height="${H}" rx="10" fill="#f0f4f8"/>
+    <ellipse cx="${PANEL_W / 2}" cy="${H - 28}" rx="120" ry="18" fill="#eaf4ee"/>
     ${people}
     ${bubbles}
     <text x="${PANEL_W / 2}" y="28" text-anchor="middle" font-size="11" font-weight="650" fill="#334155">Friend group</text>
@@ -90,10 +90,10 @@ function nodeById(id) {
   return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r, ...PEOPLE.find((p) => p.id === id) };
 }
 
-function rightPanel(t) {
+function rightPanel(t, contentOpacity) {
   const split = easeOut(phaseT(t, 0.32, 0.48));
   const edgeT = easeOut(phaseT(t, 0.42, 0.88));
-  const pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 6);
+  const reveal = split * contentOpacity;
 
   let edges = '';
   EDGES.forEach(([from, to], i) => {
@@ -105,58 +105,42 @@ function rightPanel(t) {
     const my = (a.y + b.y) / 2 - 18;
     const ex = d3.interpolate(a.x, b.x)(prog);
     const ey = d3.interpolate(a.y, b.y)(prog);
-    edges += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${ex} ${ey}" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.85"/>
-      <circle cx="${ex}" cy="${ey}" r="2.5" fill="#c41e3a" opacity="${pulse * prog}"/>`;
+    edges += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${ex} ${ey}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" opacity="${0.15 + 0.85 * reveal}"/>`;
   });
 
   let nodes = '';
   PEOPLE.forEach((p, i) => {
     const n = nodeById(p.id);
-    const appear = easeOut(clamp01(split * PEOPLE.length - i * 0.4));
+    const appear = easeOut(clamp01(split * PEOPLE.length - i * 0.4)) * contentOpacity;
     nodes += `<g opacity="${appear}">
-      <circle cx="${n.x}" cy="${n.y}" r="16" fill="${p.color}" opacity="0.15"/>
       <circle cx="${n.x}" cy="${n.y}" r="8" fill="${p.color}" stroke="#fff" stroke-width="2"/>
       <text x="${n.x}" y="${n.y + 22}" text-anchor="middle" font-size="9" fill="#555">${p.label}</text>
     </g>`;
   });
 
   return `<g>
-    <rect width="${PANEL_W}" height="${H}" rx="10" fill="url(#right-bg)"/>
-    ${edges}
-    ${nodes}
+    <rect width="${PANEL_W}" height="${H}" rx="10" fill="#f7f7f8"/>
+    <g opacity="${contentOpacity}">${edges}${nodes}</g>
     <text x="${PANEL_W / 2}" y="28" text-anchor="middle" font-size="11" font-weight="650" fill="#334155">Social network</text>
   </g>`;
 }
 
 function scene(t) {
-  const leftX = (W - PANEL_W * 2 - GAP) / 2;
+  const leftX = Math.round((W - PANEL_W * 2 - GAP) / 2);
   const rightX = leftX + PANEL_W + GAP;
-  const blend = easeOut(phaseT(t, 0.28, 0.42));
-  const showRight = t > 0.3;
+  const rightReveal = easeOut(phaseT(t, 0.28, 0.4));
 
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
-    <defs>
-      <linearGradient id="left-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#eff6ff"/>
-        <stop offset="100%" stop-color="#f8fafc"/>
-      </linearGradient>
-      <linearGradient id="right-bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fafafa"/>
-        <stop offset="100%" stop-color="#f3f4f6"/>
-      </linearGradient>
-      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
-      </marker>
-    </defs>
-    <g transform="translate(${leftX},0)" opacity="${showRight ? 1 - blend * 0.08 : 1}">${leftPanel(t)}</g>
-    <g transform="translate(${rightX},0)" opacity="${showRight ? blend : 0}">${rightPanel(t)}</g>
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="chart">
+    <rect width="${W}" height="${H}" fill="#ffffff"/>
+    <g transform="translate(${leftX},0)">${leftPanel(t)}</g>
+    <g transform="translate(${rightX},0)">${rightPanel(t, rightReveal)}</g>
     <text x="${W / 2}" y="${H - 10}" text-anchor="middle" font-size="9" fill="#888" opacity="${phaseT(t, 0.7, 0.95)}">Same people — two ways to see ties</text>
   </svg>`;
 }
 
 const app = d3.select('#app');
 app.html(`
-  <div class="pipeline-shell screenshot-target">
+  <div class="pipeline-shell pipeline-shell--flat screenshot-target">
     <div class="pipeline-header">
       <div>
         <p class="pipeline-kicker">Social networks</p>
@@ -164,7 +148,7 @@ app.html(`
       </div>
       <p class="pipeline-hint">Auto-plays · 10s loop</p>
     </div>
-    <div id="social-stage"></div>
+    <div id="social-stage" class="social-chart-stage"></div>
   </div>`);
 
 const stage = app.select('#social-stage');

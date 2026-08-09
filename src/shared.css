@@ -141,6 +141,17 @@ body {
   width: 100%;
 }
 
+.social-chart-stage {
+  line-height: 0;
+  width: fit-content;
+}
+
+.social-chart-stage .chart {
+  display: block;
+  height: 340px;
+  width: 720px;
+}
+
 .graph-wrap svg {
   cursor: grab;
   display: block;
